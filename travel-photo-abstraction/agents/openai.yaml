@@ -1,4 +1,4 @@
 interface:
   display_name: "旅行照片视觉提炼"
-  short_description: "识别照片的核心形状、数量、位置、比例、色彩与节奏，并编码为极简抽象图形"
-  default_prompt: "使用 $travel-photo-abstraction 分析我上传照片中最具辨识度的视觉信息，先建立来源事实到抽象符号的映射，再生成照片与极简抽象组合图。"
+  short_description: "将原始照片干净地提炼为稀疏抽象视觉档案"
+  default_prompt: "使用 $travel-photo-abstraction 从原始照片的形状、位置、比例、方向与节奏生成干净明亮、无新增颗粒的照片加抽象组合图。"

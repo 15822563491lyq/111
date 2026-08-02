@@ -1,63 +1,62 @@
 ---
 name: travel-photo-abstraction
-description: Analyze an uploaded travel or everyday photograph as a visual system, identify its most distinctive subjects and measurable relationships, then encode only those essential facts as a sparse editorial abstraction using flat color blocks, geometric shapes, fine lines, dots, silhouettes, or hand-drawn symbols. Use when the user wants a photograph distilled into the bundled photo-plus-abstraction language, a visual-memory diagram, a companion abstract panel, or variants derived from the image's actual shapes, counts, positions, proportions, colors, directions, depth, and spatial rhythm—not a generic style transfer.
+description: Analyze an uploaded travel or everyday photograph as a visual system and encode its distinctive subjects and measurable relationships as a sparse photo-plus-abstraction editorial artwork. Use for visual-memory diagrams, companion abstract panels, or variants derived from actual shapes, counts, positions, proportions, colors, directions, depth, and spatial rhythm. Preserve the photograph cleanly by default; use grain, aged paper, or film treatment only when explicitly requested.
 ---
 
 # Travel Photo Abstraction
 
-Treat the task as **visual analysis followed by information reduction**. Do not begin from a preferred art style and force the photograph into it. The abstraction must function as a compact visual model of the source.
+Treat the task as visual analysis followed by information reduction. Build recognition from source relationships, not from a generic style.
 
 ## Required workflow
 
-1. Inspect the uploaded image as the content source. Read [references/analysis-method.md](references/analysis-method.md) and [references/style-guide.md](references/style-guide.md).
-2. Select a structural pattern from `references/style-guide.md`—such as one luminous object, repeated forms, motion streaks, distributed dots, horizon plus figure, or radial structure. Select by similarity of composition and relationships, not merely by color or mood.
-3. Complete a visual inventory before prompting or generating:
-   - identify the most distinctive core element;
-   - record its shape, count, normalized position, relative scale, color, orientation or motion;
-   - identify one structural axis and the important intervals, clusters, gaps, overlaps, depth changes, or repetitions;
-   - identify what can be removed without destroying recognition.
-4. Write a compact **abstraction plan** using the worksheet in `analysis-method.md`. Every proposed mark must map to a named source fact. Remove marks that only decorate.
-5. Choose the smallest symbol vocabulary that preserves recognition: flat block, circle or dot, thin line, short bar, simplified silhouette, repeated module, or hand-drawn sign. Use one primary motif family and at most two supporting families.
-6. Preserve relationships before likeness. Keep counts or count groups, coordinates, size ratios, directions, spacing, asymmetry, occlusion, and negative-space distribution. Do not center, equalize, regularize, complete, or prettify them unless the photograph does.
-7. Choose a layout only after the abstraction plan is stable. Give the warm-paper lower panel more area than the photograph whenever the source crop allows it; do not force an exact 50/50 or 45/55 split. Place the abstract motif around the middle or lower-middle of that panel, let it occupy only 25–50% of the panel width, and preserve 70–85% empty space. Allow a slight off-center shift when it improves quiet asymmetric balance.
-8. Determine the archive number before generation. Use `NO. 001` for the first completed artwork in a series; otherwise count the completed final artworks in the current series and use the next number, padded to three digits. If an explicit existing sequence is present, continue from its highest number instead. Reserve the number only for the selected final, not discarded drafts.
-9. Prepare exactly two lines of photographic archive information. Format line 1 as `DD MON YYYY`: use a verified capture date from EXIF or the user when available; otherwise use the artwork creation date, never a guessed capture date. Write line 2 as an image-derived English atmosphere phrase of only 1–4 uppercase words. Keep it concrete and quiet, not a slogan or invented narrative.
-10. Use the built-in image generation/editing tool. Include the uploaded image as the edit target and content source. Instruct it to preserve the photographic panel faithfully and construct the abstract panel from the written mapping. Always place the exact archive label `NO. 00X` in extremely small type at the upper-right of the lower panel. Place the two-line archive information in whichever other empty corner best balances the motif; never compete with the archive number or fill space decoratively.
-11. Keep surface treatment secondary: warm paper, restrained grain, muted source-derived color, the archive number, and the two-line information may support the result but must never substitute for analysis.
-12. Inspect the output against the source and the abstraction plan. Reject or iterate if a mark lacks a source correspondence, if a distinctive relationship was lost, if the lower panel is not visibly larger when appropriate, if the motif exceeds its scale budget, if empty space falls outside 70–85%, if the archive number is missing or incorrect, if the two archive lines are missing, inaccurate, long, prominent, or poorly placed, or if the result reads as a generic illustration, poster template, or filter.
-13. Save one polished result with a descriptive non-overwriting filename. Increment the sequence only after the final is saved.
+1. Inspect the **original uploaded photograph** as the sole content source. Read [references/analysis-method.md](references/analysis-method.md) and [references/style-guide.md](references/style-guide.md). Never substitute a previous generated diptych, edited derivative, screenshot, or recompressed export when the original is available.
+2. Inspect 2–4 structurally relevant files in `assets/style-references/`. Select by composition and relationships, not merely color or mood.
+3. Record the primary element's identity, shape, count, normalized position, relative scale, color, direction, and depth. Identify one structural axis plus meaningful intervals, gaps, overlaps, clusters, or repetitions.
+4. Complete the abstraction-plan worksheet in `analysis-method.md`. Map every proposed mark to a named source fact; remove decorative marks.
+5. Use one primary motif family and at most two supporting families. Preserve counts, coordinates, size ratios, directions, spacing, asymmetry, occlusion, and negative-space distribution before literal likeness.
+6. Give the lower panel more area than the photograph whenever the crop allows. Keep the motif around the middle or lower-middle, at 25–40% of panel width, with 70–85% empty space.
+7. Determine the archive number before generation. Use `NO. 001` for the first completed artwork; otherwise continue the highest completed number. Reserve the number only for the selected final.
+8. Prepare exactly two archive lines: line 1 is `DD MON YYYY`, using verified capture date or otherwise the artwork creation date; line 2 is a concrete, quiet, image-derived English phrase of 1–3 uppercase words.
+9. Use the built-in image generation/editing tool with the original photograph as edit target and sole content source. Preserve the photograph faithfully and construct only the abstract panel from the written mapping.
+10. Place exact `NO. 00X` microtype at the upper-right of the lower panel. Place the two archive lines in another empty corner. Add no other text.
+11. Use **CLEAN mode by default**. Preserve source exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, and visible detail. Add no film grain, paper grain, sensor noise, haze, bloom, vignette, faded blacks, global color cast, or film grading. Use a uniform light neutral-ivory lower field near `#F3F0E8` and clean matte shapes with crisp controlled edges. Texture must be imperceptible at normal viewing size.
+12. Use **ARCHIVAL mode only when the user explicitly asks** for grain, film, aged paper, faded color, or archival surface. Apply texture only to the lower panel unless photographic grading is also explicitly requested. Keep it subtle and never compound it through recursive generation.
+13. Inspect the output side by side with the original. Reject and regenerate if the photographic panel becomes darker, warmer, grayer, less saturated, softer, noisier, or more compressed; if flat regions gain visible speckles; if a mark lacks source correspondence; if empty space falls outside 70–85%; or if archive text is wrong.
+14. For every revision, restart from the original photograph. Recursively edit a generated output only for an explicitly requested local correction that cannot be made from the original.
+15. Save one polished result with a descriptive non-overwriting filename. Increment the sequence only after the final is saved.
 
 ## Generation prompt scaffold
 
 ```text
 Use case: visual distillation
 Asset type: photo-plus-abstract editorial study
-Input image: Image 1 is the edit target and sole content source. Preserve its photographic identity and do not invent hidden or absent content.
-Layout: portrait 4:5 diptych; photograph above and a visually larger warm-paper abstract panel below; choose the split for beauty rather than an exact percentage. Keep the motif in the middle or lower-middle at 25–50% of the lower-panel width and preserve 70–85% empty space.
-Archive label: place the exact sequential label "NO. 00X" in extremely small, widely tracked monospaced type at the upper-right of the lower panel.
-Photographic archive information: place exactly two additional extremely small lines in the most compositionally suitable empty corner other than the upper-right. Line 1: "DD MON YYYY" using verified capture date or, if unavailable, artwork creation date. Line 2: "[1–4 WORD IMAGE-DERIVED ATMOSPHERE PHRASE]". Keep both lines low-contrast and subordinate.
+Input image: Image 1 is the original edit target and sole content source. Do not use a generated derivative. Preserve photographic identity and do not invent hidden content.
+Layout: portrait 4:5 diptych; photograph above and a visually larger clean neutral-ivory panel below. Keep the motif at 25–40% of lower-panel width and preserve 70–85% empty space.
+Surface mode: CLEAN. Preserve the photograph's original exposure, white balance, saturation, black level, highlights, local contrast, sharpness, detail, and noise profile. Add no grain, noise, paper texture, haze, bloom, vignette, faded blacks, color cast, or global film grading. Use a uniform lower field near #F3F0E8 with clean matte marks and crisp controlled edges.
+Archive label: place exact "NO. 00X" as extremely small, widely tracked, low-contrast monospaced type at the upper-right of the lower panel.
+Archive information: place exactly two other tiny lines in another empty corner. Line 1: "DD MON YYYY". Line 2: "[1–3 WORD IMAGE-DERIVED PHRASE]".
 
 Core visual evidence:
-- Primary element: [identity, shape, count/count group, position, scale, color, direction]
-- Structural axis: [horizon/vertical/curve/diagonal and its normalized location]
-- Spatial rhythm: [intervals, clusters, gaps, depth progression, overlap, repetition]
+- Primary element: [identity, shape, count, position, scale, color, direction]
+- Structural axis: [horizon, vertical, curve, or diagonal and normalized location]
+- Spatial rhythm: [intervals, clusters, gaps, depth, overlap, or repetition]
 - Secondary evidence: [at most two supporting relationships]
 
 Abstraction mapping:
-- [source fact] -> [minimal mark], placed at [relative position], sized [relative ratio]
+- [source fact] -> [minimal mark + relative placement + relative size]
 - [source fact] -> [minimal mark]
 - [source fact] -> [minimal mark]
 
-Removal decision: omit [textures/background/detail] because they do not carry recognition.
-Constraints: preserve source relationships before literal appearance; every visible abstract mark must have a source justification; use one primary motif family and at most two supporting families; keep the lower field quiet, isolated, sparse, restrained, and slightly asymmetric when useful.
-Avoid: generic style transfer, literal tracing, complete illustration, decorative filler, regularized spacing, invented symmetry, invented content, large text, logo, or watermark.
+Removal decision: omit [textures, background detail, or low-information objects].
+Constraints: preserve source relationships before likeness; every abstract mark needs source justification; one primary motif family and at most two supporting families; quiet, isolated, sparse, restrained.
+Avoid: generic style transfer, literal tracing, complete illustration, decorative filler, regularized spacing, invented symmetry, invented content, large text, watermark, visible grain, speckles, dirty paper, yellow cast, gray veil, crushed shadows, dimmed highlights, desaturation, haze, or cumulative image degradation.
 ```
 
 ## Output rules
 
-- Default to one result, but perform the analysis before generation even when it is not shown to the user.
-- Keep the original photograph visually faithful; do not make film grading the main transformation.
+- Default to one result and CLEAN mode.
 - Preserve identity-sensitive subjects and existing occlusions. Never reconstruct concealed faces, bodies, or structures.
-- Vary abstractions by choosing different valid core evidence or symbol mappings, not by applying arbitrary color themes.
-- If the abstract panel cannot be explained as a short list of source-to-mark mappings, simplify it again.
-- Keep text limited to the required `NO. 00X` label plus exactly two photographic archive lines. Render all three lines peripherally and nearly invisible at normal viewing size.
+- Vary abstractions through different valid source evidence or symbol mappings, not arbitrary color themes.
+- If the lower panel cannot be explained as a short source-to-mark list, simplify it.
+- Keep text limited to `NO. 00X` plus exactly two archive lines, all peripheral and nearly invisible.
+- Treat any new photographic grain, tonal drift, color cast, or softness as a failed output, not as acceptable atmosphere.

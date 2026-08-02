@@ -91,6 +91,8 @@ LAYOUT BUDGET
 - Date source and formatted date:
 - Short English atmosphere phrase (1–4 words):
 - Empty corner selected for the two-line archive information:
+- Surface mode: CLEAN unless the user explicitly requested ARCHIVAL
+- Source integrity: confirm the input is the original photograph, not a generated derivative
 ```
 
 ## 6. Validate the abstraction
@@ -107,5 +109,7 @@ Check the result without relying on mood or polish:
 - Is the sequential `NO. 00X` label present in the upper-right of the lower panel, extremely small and unobtrusive?
 - Are there exactly two additional tiny archive lines in another empty corner: a factual `DD MON YYYY` date and a 1–4 word uppercase English phrase derived from the image?
 - Does their placement balance the motif without using text as decorative filler?
+- In CLEAN mode, does side-by-side comparison confirm unchanged exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, and noise profile?
+- Are the photograph and lower field free of newly introduced visible grain, speckles, stains, haze, yellow or gray cast, and cumulative generation artifacts?
 
 If any answer fails, revise the mapping before adjusting color, texture, or typography.
