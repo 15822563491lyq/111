@@ -83,4 +83,4 @@ Preserve the original photograph pixel-clean and color-faithful. Do not make it 
 
 ## Reference selection
 
-Inspect only 2–4 structurally relevant examples in `assets/style-references/`. Use them for layout and source-to-mark logic, not for grain, color grading, paper texture, or tonal treatment. Reference surfaces are non-binding; CLEAN mode overrides their aged or noisy appearance.
+The bundled reference library is the complete set of `assets/style-references/memory-reference-*` images. Inspect only the 2–4 examples most structurally relevant to the current source. Use them for layout and source-to-mark logic, not for grain, color grading, paper texture, or tonal treatment. Reference surfaces are non-binding; CLEAN mode overrides their aged or noisy appearance. If no matching bundled files are available, report an incomplete installation and do not improvise a substitute visual style.

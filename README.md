@@ -2,7 +2,7 @@
 
 A Codex skill that analyzes a travel or everyday photograph as a visual system, then turns its most distinctive shapes, counts, positions, proportions, colors, directions, depth, and spatial rhythm into a sparse editorial abstraction.
 
-The repository includes a small set of watermarked showcase outputs. Users provide their own source photographs when running the skill.
+The repository includes the bundled reference library used by the skill and a separate set of watermarked showcase outputs. Users provide their own source photographs when running the skill.
 
 ## What it does
 
@@ -14,7 +14,7 @@ The repository includes a small set of watermarked showcase outputs. Users provi
 
 ## Showcase
 
-The examples below demonstrate different kinds of visual evidence the skill can preserve. They are outputs, not bundled style references, and are not loaded by the skill during generation.
+The examples below demonstrate different kinds of visual evidence the skill can preserve. They are showcase outputs; the skill uses its separately bundled `assets/style-references/memory-reference-*` library during generation.
 
 ### Form and silhouette
 
@@ -44,7 +44,10 @@ Let negative space carry the composition while retaining the source horizon, foc
 
 - Codex with skill support;
 - access to the built-in image generation/editing tool;
+- Python with Pillow for objective output checks (recommended; the visual review remains mandatory);
 - a photograph that you have the right to use.
+
+The skill deliberately stops instead of falling back to SVG, Canvas, Pillow, ImageMagick, or another programmatic renderer when the built-in image generation/editing tool is unavailable.
 
 ## Install
 
@@ -68,6 +71,12 @@ cp -R ./travel-photo-abstraction ~/.codex/skills/travel-photo-abstraction
 
 Start a new Codex task after installation so the skill can be discovered.
 
+Verify that the complete reference library was installed:
+
+```bash
+python travel-photo-abstraction/scripts/check_installation.py travel-photo-abstraction
+```
+
 ## Example prompt
 
 ```text
@@ -86,8 +95,14 @@ Use $travel-photo-abstraction to analyze my uploaded photograph. Map its most di
 travel-photo-abstraction/
 ├── SKILL.md
 ├── agents/openai.yaml
+├── assets/style-references/
+│   └── memory-reference-* (complete bundled reference library)
+├── scripts/
+│   ├── check_installation.py
+│   └── validate_output.py
 └── references/
     ├── analysis-method.md
+    ├── run-log-template.md
     └── style-guide.md
 
 showcase/
