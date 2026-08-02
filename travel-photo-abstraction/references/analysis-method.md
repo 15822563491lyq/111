@@ -96,8 +96,9 @@ LAYOUT BUDGET
 - Date source and formatted date:
 - Short English atmosphere phrase (1–3 words):
 - Empty corner selected for the two-line archive information:
-- Surface mode: CLEAN unless the user explicitly requested ARCHIVAL
+- Surface mode: CLEAN only
 - Source integrity: confirm the input is the original photograph, not a generated derivative
+- Composition: confirm the photo will be added only by `compose_artwork.py`
 ```
 
 ## 6. Validate the abstraction
@@ -116,6 +117,7 @@ Check the result without relying on mood or polish:
 - Do different accent colors correspond to different source facts while preserving the source's saturation, luminance hierarchy, and approximate dominance?
 - Does their placement balance the motif without using text as decorative filler?
 - In CLEAN mode, does side-by-side comparison confirm unchanged exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, and noise profile?
+- Was the lower panel generated without any photograph or text, then composed with the untouched original by `compose_artwork.py`?
 - Are the photograph and lower field free of newly introduced visible grain, speckles, stains, haze, yellow or gray cast, and cumulative generation artifacts?
 
 If any answer fails, revise the mapping before adjusting color, texture, or typography.

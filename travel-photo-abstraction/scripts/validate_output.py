@@ -9,7 +9,7 @@ import statistics
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageStat
+    from PIL import Image, ImageChops, ImageOps, ImageStat
 except ImportError as exc:
     raise SystemExit("Pillow is required: install it with `python -m pip install Pillow`") from exc
 
@@ -21,6 +21,8 @@ def mean_rgb(image: Image.Image) -> tuple[float, float, float]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
+    parser.add_argument("--original", type=Path)
+    parser.add_argument("--photo-fraction", type=float, default=0.40)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -51,6 +53,17 @@ def main() -> int:
     aspect_ok = abs(ratio - 0.8) <= 0.04
     split_ok = 0.30 <= split_fraction <= 0.50
     neutral_ok = lower_brightness >= 205 and neutral_spread <= 25
+    photo_match = None
+    if args.original:
+        photo_height = round(height * args.photo_fraction)
+        with Image.open(args.original) as opened:
+            expected = ImageOps.fit(
+                ImageOps.exif_transpose(opened).convert("RGB"),
+                (width, photo_height),
+                Image.Resampling.LANCZOS,
+            )
+        actual = image.crop((0, 0, width, photo_height))
+        photo_match = ImageChops.difference(actual, expected).getbbox() is None
 
     report = {
         "output": str(args.output.resolve()),
@@ -66,11 +79,15 @@ def main() -> int:
         "manual_checks_required": [
             "original photograph remains faithful",
             "motif maps to named source facts and uses 70-85% negative space",
-            "NO. 00X is exact and upper-right",
-            "exactly two other archive lines are present",
+            "compose_artwork.py added exact NO. 00X at upper-right",
+            "compose_artwork.py added only the exact date and phrase elsewhere",
             "no new grain, haze, tonal drift, or invented content",
         ],
     }
+    if photo_match is not None:
+        report["checks"]["photo_matches_deterministic_original_crop"] = photo_match
+    else:
+        report["manual_checks_required"].append("rerun with --original for deterministic photo comparison")
     passed = all(report["checks"].values())
     report["machine_result"] = "PASS" if passed else "FAIL"
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else report)

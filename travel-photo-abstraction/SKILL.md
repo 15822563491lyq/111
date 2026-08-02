@@ -1,6 +1,6 @@
 ---
 name: travel-photo-abstraction
-description: Analyze an uploaded travel or everyday photograph as a visual system and encode its distinctive subjects and measurable relationships as a sparse photo-plus-abstraction editorial artwork. Use for visual-memory diagrams, companion abstract panels, or variants derived from actual shapes, counts, positions, proportions, colors, directions, depth, and spatial rhythm. Preserve the photograph cleanly by default; use grain, aged paper, or film treatment only when explicitly requested.
+description: Analyze an uploaded travel or everyday photograph as a visual system and encode its distinctive subjects and measurable relationships as a sparse CLEAN photo-plus-abstraction editorial artwork. Use for visual-memory diagrams, companion abstract panels, or variants derived from actual shapes, counts, positions, proportions, colors, directions, depth, and spatial rhythm. Protect the original photograph from generative rewriting by generating the lower panel separately and composing it deterministically.
 ---
 
 # Travel Photo Abstraction
@@ -10,36 +10,36 @@ Treat the task as visual analysis followed by information reduction. Build recog
 ## Required workflow
 
 1. Run `scripts/check_installation.py`. Stop and report an incomplete installation if it fails.
-2. Confirm that a built-in image generation/editing tool is actually callable. If it is absent, unavailable, denied, or fails, stop and tell the user. Never substitute SVG, Canvas, HTML/CSS, presentation shapes, Pillow, ImageMagick, or other programmatic drawing for the generated artwork.
-3. Inspect the **original uploaded photograph** as the sole content source. Read [references/analysis-method.md](references/analysis-method.md), [references/style-guide.md](references/style-guide.md), and [references/run-log-template.md](references/run-log-template.md). Never substitute a previous generated diptych, edited derivative, screenshot, or recompressed export when the original is available.
-4. Treat every `assets/style-references/memory-reference-*` image as part of the bundled reference library. Inspect 2–4 structurally relevant files from that complete library for each task, selecting by composition and relationships rather than merely color or mood.
+2. Confirm that a built-in image generation tool is callable. If it is absent, unavailable, denied, or fails, stop and tell the user. Use programmatic tools only for deterministic composition, exact microtype, and validation; never use them to draw the abstract motif.
+3. Inspect the **original uploaded photograph** as the sole content source. Read [references/analysis-method.md](references/analysis-method.md), [references/style-guide.md](references/style-guide.md), [references/clean-reference-index.md](references/clean-reference-index.md), and [references/run-log-template.md](references/run-log-template.md). Never use a generated derivative, screenshot, or recompressed export as the source.
+4. Inspect only the canonical images named in `clean-reference-index.md`. Never load the other legacy `memory-reference-*` files during generation.
 5. Record the primary element's identity, shape, count, normalized position, relative scale, color, direction, and depth. Identify one structural axis plus meaningful intervals, gaps, overlaps, clusters, or repetitions. Identify distinct source-derived color roles that can support restrained emphasis.
 6. Complete the abstraction-plan worksheet in `analysis-method.md`. Map every proposed mark to a named source fact; remove decorative marks.
 7. Use one primary motif family and at most two supporting families. Preserve counts, coordinates, size ratios, directions, spacing, asymmetry, occlusion, and negative-space distribution before literal likeness. Slightly prefer using different source-derived colors to distinguish meaningful marks when the photograph supplies them; never invent color variety or override structural hierarchy.
 8. Give the lower panel more area than the photograph whenever the crop allows. Keep the motif around the middle or lower-middle, at 25–40% of panel width, with 70–85% empty space.
 9. Determine the archive number before generation. Use `NO. 001` for the first completed artwork; otherwise continue the highest completed number. Reserve the number only for the selected final.
 10. Prepare exactly two archive lines: line 1 is `DD MON YYYY`, using verified capture date or otherwise the artwork creation date; line 2 is a concrete, quiet, image-derived English phrase of 1–3 uppercase words.
-11. Use the built-in image generation/editing tool with the original photograph as edit target and sole content source. Preserve the photograph faithfully and construct only the abstract panel from the written mapping.
-12. Place exact `NO. 00X` microtype at the upper-right of the lower panel. Place the two archive lines in another empty corner. Add no other text.
-13. Use **CLEAN mode by default**. Preserve source exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, and visible detail. Add no film grain, paper grain, sensor noise, haze, bloom, vignette, faded blacks, global color cast, or film grading. Use a uniform light neutral-ivory lower field near `#F3F0E8` and clean matte shapes with crisp controlled edges. Texture must be imperceptible at normal viewing size.
-14. Use **ARCHIVAL mode only when the user explicitly asks** for grain, film, aged paper, faded color, or archival surface. Apply texture only to the lower panel unless photographic grading is also explicitly requested. Keep it subtle and never compound it through recursive generation.
-15. Inspect the output side by side with the original. Reject and regenerate if the photographic panel becomes darker, warmer, grayer, less saturated, softer, noisier, or more compressed; if flat regions gain visible speckles; if a mark lacks source correspondence; if empty space falls outside 70–85%; or if archive text is wrong.
-16. For every revision, restart from the original photograph. Recursively edit a generated output only for an explicitly requested local correction that cannot be made from the original.
-17. Run `scripts/validate_output.py` on the candidate when Python and Pillow are available. Treat any machine-check failure as rejection. The script does not replace the side-by-side visual checks in step 15.
-18. Complete the run log from `references/run-log-template.md`, including the actual model and image tool when visible. Never claim a tool or model that cannot be verified.
-19. Save one polished result with a descriptive non-overwriting filename. Increment the sequence only after the final is saved.
+11. Use the image generation tool to create only a 4:3 landscape lower panel. Supply the original photograph for visual analysis, not as an edit target. Require no photograph, border, frame, text, number, date, caption, color swatch, signature, or watermark in the generated panel.
+12. Use **CLEAN mode only**. Generate a uniform neutral-ivory field near `#F3F0E8` with clean matte shapes and crisp controlled edges. Add no film grain, paper grain, sensor noise, handmade paper, watercolor bloom, haze, stain, vignette, faded blacks, or color grading.
+13. Reject and regenerate the lower panel if a mark lacks source correspondence, empty space falls outside 70–85%, the motif exceeds 25–40% of panel width, the field contains visible texture, or any text appears.
+14. Run `scripts/compose_artwork.py` with the untouched original photograph, accepted lower panel, exact archive number, date, and phrase. Allow only the script's geometric crop/resize; never send the photographic panel through generative editing.
+15. Confirm that the final output contains exactly three text items: `NO. 00X`, `DD MON YYYY`, and the 1–3 word uppercase phrase. Add no other metadata, color swatches, captions, place names, camera data, GPS, `FRAME`, or `STUDY` text.
+16. Inspect the final output side by side with the original. Reject it if the photo has any tonal, color, sharpness, content, grain, or exposure change beyond geometric crop/resize.
+17. For every revision, regenerate only the lower panel from the original analysis; never recursively edit the final composite.
+18. Run `scripts/validate_output.py FINAL.png --original ORIGINAL` on the candidate. Treat any machine-check failure, including a photographic pixel mismatch, as rejection. The script does not replace the side-by-side visual checks in step 16.
+19. Complete the run log from `references/run-log-template.md`, including the actual model, image tool, generated panel, and composition command. Never claim a tool or model that cannot be verified.
+20. Save one polished result with a descriptive non-overwriting filename. Increment the sequence only after the final is saved.
 
 ## Generation prompt scaffold
 
 ```text
 Use case: visual distillation
-Asset type: photo-plus-abstract editorial study
-Input image: Image 1 is the original edit target and sole content source. Do not use a generated derivative. Preserve photographic identity and do not invent hidden content.
-Layout: portrait 4:5 diptych; photograph above and a visually larger clean neutral-ivory panel below. Keep the motif at 25–40% of lower-panel width and preserve 70–85% empty space.
-Surface mode: CLEAN. Preserve the photograph's original exposure, white balance, saturation, black level, highlights, local contrast, sharpness, detail, and noise profile. Add no grain, noise, paper texture, haze, bloom, vignette, faded blacks, color cast, or global film grading. Use a uniform lower field near #F3F0E8 with clean matte marks and crisp controlled edges.
+Asset type: abstract lower panel only, for later deterministic composition
+Input image: Image 1 is visual evidence only, never an edit target. Generate no photographic panel and do not reproduce the photograph.
+Layout: 4:3 landscape lower panel. Keep the motif at 25–40% of panel width and preserve 70–85% empty space.
+Surface mode: CLEAN ONLY. Use a perfectly uniform field near #F3F0E8 with clean matte marks and crisp controlled edges. Add no grain, noise, paper texture, fibers, handmade variation, watercolor, haze, bloom, vignette, stains, faded color, or grading.
 Color emphasis: slightly prefer several distinct accent roles sampled from the original photograph when they clarify different source facts. Preserve their original saturation, luminance hierarchy, and approximate dominance. Do not force extra colors into a monochrome source.
-Archive label: place exact "NO. 00X" as extremely small, widely tracked, low-contrast monospaced type at the upper-right of the lower panel.
-Archive information: place exactly two other tiny lines in another empty corner. Line 1: "DD MON YYYY". Line 2: "[1–3 WORD IMAGE-DERIVED PHRASE]".
+Text: generate no text of any kind. The deterministic compositor adds the exact archive number, date, and phrase later.
 
 Core visual evidence:
 - Primary element: [identity, shape, count, position, scale, color, direction]
@@ -54,7 +54,7 @@ Abstraction mapping:
 
 Removal decision: omit [textures, background detail, or low-information objects].
 Constraints: preserve source relationships before likeness; every abstract mark needs source justification; one primary motif family and at most two supporting families; quiet, isolated, sparse, restrained.
-Avoid: generic style transfer, literal tracing, complete illustration, decorative filler, regularized spacing, invented symmetry, invented content, large text, watermark, visible grain, speckles, dirty paper, yellow cast, gray veil, crushed shadows, dimmed highlights, desaturation, haze, or cumulative image degradation.
+Avoid: photograph, diptych, generic style transfer, literal tracing, complete illustration, decorative filler, regularized spacing, invented symmetry, invented content, any text, numbers, captions, color swatches, watermark, visible grain, speckles, dirty paper, yellow cast, gray veil, watercolor, haze, or texture.
 ```
 
 ## Output rules
@@ -64,6 +64,6 @@ Avoid: generic style transfer, literal tracing, complete illustration, decorativ
 - Vary abstractions through different valid source evidence or symbol mappings, not arbitrary color themes.
 - Favor restrained differentiation among source-derived accent colors, not decorative recoloring.
 - If the lower panel cannot be explained as a short source-to-mark list, simplify it.
-- Keep text limited to `NO. 00X` plus exactly two archive lines, all peripheral and nearly invisible.
+- Keep final text limited to `NO. 00X`, the date, and the phrase, all added by `compose_artwork.py`.
 - Treat any new photographic grain, tonal drift, color cast, or softness as a failed output, not as acceptable atmosphere.
-- Return no artwork when the required image generation/editing tool was not actually called successfully.
+- Return no artwork when the required image generation tool or deterministic composition step did not succeed.

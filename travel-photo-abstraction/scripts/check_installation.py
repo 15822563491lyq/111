@@ -10,8 +10,15 @@ from pathlib import Path
 REQUIRED = (
     "SKILL.md",
     "references/analysis-method.md",
+    "references/clean-reference-index.md",
     "references/style-guide.md",
     "references/run-log-template.md",
+    "scripts/compose_artwork.py",
+)
+
+CANONICAL_REFS = (
+    "assets/style-references/memory-reference-018.png",
+    "assets/style-references/memory-reference-019.png",
 )
 
 
@@ -22,17 +29,16 @@ def main() -> int:
     root = Path(args.skill_dir).resolve()
 
     missing = [name for name in REQUIRED if not (root / name).is_file()]
-    refs = sorted((root / "assets" / "style-references").glob("memory-reference-*"))
-    refs = [path for path in refs if path.is_file()]
+    missing_refs = [name for name in CANONICAL_REFS if not (root / name).is_file()]
 
-    if missing or not refs:
+    if missing or missing_refs:
         if missing:
             print("FAIL missing required files: " + ", ".join(missing))
-        if not refs:
-            print("FAIL bundled memory-reference-* library is missing or empty")
+        if missing_refs:
+            print("FAIL missing canonical CLEAN references: " + ", ".join(missing_refs))
         return 1
 
-    print(f"PASS complete installation with {len(refs)} bundled reference images")
+    print(f"PASS complete installation with {len(CANONICAL_REFS)} canonical CLEAN references")
     return 0
 
 

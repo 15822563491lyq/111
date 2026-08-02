@@ -10,12 +10,12 @@ The repository includes the bundled reference library used by the skill and a se
 - maps each retained source fact to a minimal abstract mark;
 - preserves spatial relationships, asymmetry, occlusion, count groups, and negative space;
 - slightly favors distinct source-sampled accent colors when they clarify different visual facts;
-- produces a restrained photo-plus-abstraction editorial study;
+- generates a CLEAN lower panel separately, then composes it with the non-generatively edited original photograph;
 - avoids generic filters, decorative filler, and invented visual content.
 
 ## Showcase
 
-The examples below demonstrate different kinds of visual evidence the skill can preserve. They are showcase outputs; the skill uses its separately bundled `assets/style-references/memory-reference-*` library during generation.
+The examples below demonstrate different kinds of visual evidence the skill can preserve. They are showcase outputs. During generation, the skill loads only the canonical CLEAN subset named in `references/clean-reference-index.md`; the remaining bundled images are retained as legacy history and are not loaded.
 
 ### Form and silhouette
 
@@ -44,11 +44,11 @@ Let negative space carry the composition while retaining the source horizon, foc
 ## Requirements
 
 - Codex with skill support;
-- access to the built-in image generation/editing tool;
+- access to the built-in image generation tool;
 - Python with Pillow for objective output checks (recommended; the visual review remains mandatory);
 - a photograph that you have the right to use.
 
-The skill deliberately stops instead of falling back to SVG, Canvas, Pillow, ImageMagick, or another programmatic renderer when the built-in image generation/editing tool is unavailable.
+The skill deliberately stops when the built-in image generation tool is unavailable. Pillow is used only for deterministic composition, exact microtype, and validation—never to draw the abstract motif.
 
 ## Install
 
@@ -78,6 +78,12 @@ Verify that the complete reference library was installed:
 python travel-photo-abstraction/scripts/check_installation.py travel-photo-abstraction
 ```
 
+After composing an artwork, validate it against the original photograph:
+
+```bash
+python travel-photo-abstraction/scripts/validate_output.py final.png --original original.jpg
+```
+
 ## Example prompt
 
 ```text
@@ -97,12 +103,14 @@ travel-photo-abstraction/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── assets/style-references/
-│   └── memory-reference-* (complete bundled reference library)
+│   └── memory-reference-* (canonical CLEAN subset plus unloaded legacy history)
 ├── scripts/
 │   ├── check_installation.py
+│   ├── compose_artwork.py
 │   └── validate_output.py
 └── references/
     ├── analysis-method.md
+    ├── clean-reference-index.md
     ├── run-log-template.md
     └── style-guide.md
 
