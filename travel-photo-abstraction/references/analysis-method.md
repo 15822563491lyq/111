@@ -24,7 +24,7 @@ For each selected element, record only observable facts:
 | Count | Exact small count, approximate large count, or meaningful groups |
 | Position | Normalized x/y location or clear relative placement |
 | Scale | Fraction of frame or ratio to the primary element |
-| Color | 3–5 sampled color roles and their approximate dominance |
+| Color | 3–5 sampled color roles, their approximate dominance, and which observable facts they identify |
 | Direction | Facing, tilt, flow, motion, gaze, or axis angle |
 | Depth | Near/middle/far order and corresponding scale or lightness changes |
 | Rhythm | Spacing, clusters, gaps, repetition, alternation, convergence |
@@ -36,7 +36,7 @@ Do not infer invisible information. Record uncertainty when an edge or count is 
 
 Ask: what is the smallest set of marks that still preserves this image's distinctive structure?
 
-- Preserve high-information variables first: position, scale ratio, count group, dominant curve or axis, direction, and one accent color.
+- Preserve high-information variables first: position, scale ratio, count group, dominant curve or axis, direction, and source-derived accent roles.
 - Collapse texture, ornament, background noise, and minor objects.
 - Sample dense populations rather than reproducing literal counts, but preserve density distribution and flow.
 - Keep exact counts when the count itself is distinctive and small.
@@ -82,14 +82,19 @@ REMOVE
 NON-NEGOTIABLE RELATIONSHIPS
 - Relationships the generated result must preserve:
 
+COLOR EMPHASIS
+- Sampled source color roles and approximate dominance:
+- Distinct source facts assigned to each accent role:
+- Confirm no color was invented merely for variety:
+
 LAYOUT BUDGET
 - Photo/lower-panel split chosen for this source:
-- Motif width as a percentage of lower-panel width (25–50%):
+- Motif width as a percentage of lower-panel width (25–40%):
 - Estimated empty space (70–85%):
 - Motif position and slight asymmetric offset, if any:
 - Sequential archive number:
 - Date source and formatted date:
-- Short English atmosphere phrase (1–4 words):
+- Short English atmosphere phrase (1–3 words):
 - Empty corner selected for the two-line archive information:
 - Surface mode: CLEAN unless the user explicitly requested ARCHIVAL
 - Source integrity: confirm the input is the original photograph, not a generated derivative
@@ -105,9 +110,10 @@ Check the result without relying on mood or polish:
 - Has the model invented symmetry, equal spacing, missing anatomy, landmarks, text, or narrative?
 - Would removing another mark improve clarity without losing recognition?
 - Does it resemble this particular photograph's structure rather than a generic subject icon?
-- Is the lower panel spacious enough, with the motif limited to 25–50% of its width and 70–85% of its area left empty?
+- Is the lower panel spacious enough, with the motif limited to 25–40% of its width and 70–85% of its area left empty?
 - Is the sequential `NO. 00X` label present in the upper-right of the lower panel, extremely small and unobtrusive?
-- Are there exactly two additional tiny archive lines in another empty corner: a factual `DD MON YYYY` date and a 1–4 word uppercase English phrase derived from the image?
+- Are there exactly two additional tiny archive lines in another empty corner: a factual `DD MON YYYY` date and a 1–3 word uppercase English phrase derived from the image?
+- Do different accent colors correspond to different source facts while preserving the source's saturation, luminance hierarchy, and approximate dominance?
 - Does their placement balance the motif without using text as decorative filler?
 - In CLEAN mode, does side-by-side comparison confirm unchanged exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, and noise profile?
 - Are the photograph and lower field free of newly introduced visible grain, speckles, stains, haze, yellow or gray cast, and cumulative generation artifacts?

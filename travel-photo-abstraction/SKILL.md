@@ -13,9 +13,9 @@ Treat the task as visual analysis followed by information reduction. Build recog
 2. Confirm that a built-in image generation/editing tool is actually callable. If it is absent, unavailable, denied, or fails, stop and tell the user. Never substitute SVG, Canvas, HTML/CSS, presentation shapes, Pillow, ImageMagick, or other programmatic drawing for the generated artwork.
 3. Inspect the **original uploaded photograph** as the sole content source. Read [references/analysis-method.md](references/analysis-method.md), [references/style-guide.md](references/style-guide.md), and [references/run-log-template.md](references/run-log-template.md). Never substitute a previous generated diptych, edited derivative, screenshot, or recompressed export when the original is available.
 4. Treat every `assets/style-references/memory-reference-*` image as part of the bundled reference library. Inspect 2–4 structurally relevant files from that complete library for each task, selecting by composition and relationships rather than merely color or mood.
-5. Record the primary element's identity, shape, count, normalized position, relative scale, color, direction, and depth. Identify one structural axis plus meaningful intervals, gaps, overlaps, clusters, or repetitions.
+5. Record the primary element's identity, shape, count, normalized position, relative scale, color, direction, and depth. Identify one structural axis plus meaningful intervals, gaps, overlaps, clusters, or repetitions. Identify distinct source-derived color roles that can support restrained emphasis.
 6. Complete the abstraction-plan worksheet in `analysis-method.md`. Map every proposed mark to a named source fact; remove decorative marks.
-7. Use one primary motif family and at most two supporting families. Preserve counts, coordinates, size ratios, directions, spacing, asymmetry, occlusion, and negative-space distribution before literal likeness.
+7. Use one primary motif family and at most two supporting families. Preserve counts, coordinates, size ratios, directions, spacing, asymmetry, occlusion, and negative-space distribution before literal likeness. Slightly prefer using different source-derived colors to distinguish meaningful marks when the photograph supplies them; never invent color variety or override structural hierarchy.
 8. Give the lower panel more area than the photograph whenever the crop allows. Keep the motif around the middle or lower-middle, at 25–40% of panel width, with 70–85% empty space.
 9. Determine the archive number before generation. Use `NO. 001` for the first completed artwork; otherwise continue the highest completed number. Reserve the number only for the selected final.
 10. Prepare exactly two archive lines: line 1 is `DD MON YYYY`, using verified capture date or otherwise the artwork creation date; line 2 is a concrete, quiet, image-derived English phrase of 1–3 uppercase words.
@@ -37,6 +37,7 @@ Asset type: photo-plus-abstract editorial study
 Input image: Image 1 is the original edit target and sole content source. Do not use a generated derivative. Preserve photographic identity and do not invent hidden content.
 Layout: portrait 4:5 diptych; photograph above and a visually larger clean neutral-ivory panel below. Keep the motif at 25–40% of lower-panel width and preserve 70–85% empty space.
 Surface mode: CLEAN. Preserve the photograph's original exposure, white balance, saturation, black level, highlights, local contrast, sharpness, detail, and noise profile. Add no grain, noise, paper texture, haze, bloom, vignette, faded blacks, color cast, or global film grading. Use a uniform lower field near #F3F0E8 with clean matte marks and crisp controlled edges.
+Color emphasis: slightly prefer several distinct accent roles sampled from the original photograph when they clarify different source facts. Preserve their original saturation, luminance hierarchy, and approximate dominance. Do not force extra colors into a monochrome source.
 Archive label: place exact "NO. 00X" as extremely small, widely tracked, low-contrast monospaced type at the upper-right of the lower panel.
 Archive information: place exactly two other tiny lines in another empty corner. Line 1: "DD MON YYYY". Line 2: "[1–3 WORD IMAGE-DERIVED PHRASE]".
 
@@ -61,6 +62,7 @@ Avoid: generic style transfer, literal tracing, complete illustration, decorativ
 - Default to one result and CLEAN mode.
 - Preserve identity-sensitive subjects and existing occlusions. Never reconstruct concealed faces, bodies, or structures.
 - Vary abstractions through different valid source evidence or symbol mappings, not arbitrary color themes.
+- Favor restrained differentiation among source-derived accent colors, not decorative recoloring.
 - If the lower panel cannot be explained as a short source-to-mark list, simplify it.
 - Keep text limited to `NO. 00X` plus exactly two archive lines, all peripheral and nearly invisible.
 - Treat any new photographic grain, tonal drift, color cast, or softness as a failed output, not as acceptable atmosphere.

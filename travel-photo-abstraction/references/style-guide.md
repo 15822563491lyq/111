@@ -51,7 +51,10 @@ Use **CLEAN** unless the user explicitly requests another treatment.
 
 - Extract 3–5 color roles from the photograph.
 - Preserve source saturation and luminance relationships.
-- Allow one small saturated accent only when present in the source.
+- Slightly prefer assigning different sampled color roles to different meaningful marks when this improves distinction.
+- Use 2–3 restrained accent roles when the source genuinely contains them; keep their approximate dominance subordinate to the primary structure.
+- Allow a small saturated accent only when present in the source.
+- Keep a monochrome or narrowly colored source correspondingly restrained; never add variety merely to make the abstraction colorful.
 - Avoid invented neon, rainbow palettes, glossy gradients, and global muting.
 - Reserve warm ivory, bone, or aged white for explicit ARCHIVAL mode.
 
@@ -76,6 +79,7 @@ Preserve the original photograph pixel-clean and color-faithful. Do not make it 
 - Every major abstract mark maps to an observable source fact.
 - The motif occupies 25–40% of panel width and empty space occupies 70–85%.
 - The palette comes from the source and retains its luminance relationships.
+- Distinct accent colors encode different source facts rather than decorating repeated versions of the same mark.
 - Required archive text is exact, tiny, and peripheral.
 - Side-by-side comparison shows no new grain, speckling, darkening, warming, graying, desaturation, softness, highlight loss, or compression in the photographic panel.
 - CLEAN output uses an even neutral-ivory field without visible paper noise, stains, or mottling.

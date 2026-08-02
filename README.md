@@ -9,6 +9,7 @@ The repository includes the bundled reference library used by the skill and a se
 - inventories observable visual evidence before generation;
 - maps each retained source fact to a minimal abstract mark;
 - preserves spatial relationships, asymmetry, occlusion, count groups, and negative space;
+- slightly favors distinct source-sampled accent colors when they clarify different visual facts;
 - produces a restrained photo-plus-abstraction editorial study;
 - avoids generic filters, decorative filler, and invented visual content.
 
