@@ -2,7 +2,7 @@
 
 A Codex skill that analyzes a travel or everyday photograph as a visual system, then turns its most distinctive shapes, counts, positions, proportions, colors, directions, depth, and spatial rhythm into a sparse editorial abstraction.
 
-The repository intentionally contains no photographs or generated example images. Users provide their own source photographs when running the skill.
+The repository includes a small set of watermarked showcase outputs. Users provide their own source photographs when running the skill.
 
 ## What it does
 
@@ -11,6 +11,34 @@ The repository intentionally contains no photographs or generated example images
 - preserves spatial relationships, asymmetry, occlusion, count groups, and negative space;
 - produces a restrained photo-plus-abstraction editorial study;
 - avoids generic filters, decorative filler, and invented visual content.
+
+## Showcase
+
+The examples below demonstrate different kinds of visual evidence the skill can preserve. They are outputs, not bundled style references, and are not loaded by the skill during generation.
+
+### Form and silhouette
+
+Reduce a distinctive subject to the smallest recognizable mass, contour, axis, and accent while preserving its position and scale.
+
+| Isolated form | Architectural silhouette | Stable structure + transient light |
+|:---:|:---:|:---:|
+| ![A hot-air balloon reduced to nested circular color fields](showcase/sky-balloon.png) | ![A harbour vessel reduced to a dark silhouette and reflected strokes](showcase/harbour-silhouette.png) | ![A night castle and fireworks reduced to a stable silhouette and crossing light paths](showcase/night-castle.png) |
+
+### Repetition and spatial rhythm
+
+Preserve count groups, uneven intervals, density, depth, motion, and color ratios rather than turning repeated subjects into a regular pattern.
+
+| Quiet crossings | Bloom veil | Cross current |
+|:---:|:---:|:---:|
+| ![Several lake boats preserved through their relative positions, scales, and reflections](showcase/quiet-crossings.png) | ![A bouquet reduced to layered color masses, stems, and small accents](showcase/bloom-veil.png) | ![A dense school of fish sampled into directional repeated marks](showcase/cross-current.png) |
+
+### Space, viewpoint, and atmosphere
+
+Let negative space carry the composition while retaining the source horizon, focal coordinates, directional lines, and human scale.
+
+| City below | Rocky coast | Winter tower |
+|:---:|:---:|:---:|
+| ![A city viewpoint reduced to horizon arcs, tower axis, skyline marks, and a bench](showcase/city-below.png) | ![A coastal fishing scene reduced to horizon bands, figure, rocks, and rod diagonals](showcase/rocky-coast.png) | ![A winter tower and crowd reduced to tiered roof strokes and irregular human marks](showcase/winter-tower.png) |
 
 ## Requirements
 
@@ -61,6 +89,9 @@ travel-photo-abstraction/
 └── references/
     ├── analysis-method.md
     └── style-guide.md
+
+showcase/
+└── watermarked output examples
 ```
 
 ## License
@@ -68,3 +99,5 @@ travel-photo-abstraction/
 This project is source-available, not open source under the OSI definition. You may install and use an unmodified copy. Modification, derivative works, redistribution, republication, sublicensing, and resale are prohibited. See [LICENSE](LICENSE).
 
 The license does not claim ownership of photographs supplied by users or of generated outputs. Rights in those materials remain subject to their respective owners and applicable platform terms.
+
+The showcase images are provided only as examples of this project's output. Their embedded repository watermark must not be removed.

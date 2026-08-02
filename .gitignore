@@ -7,6 +7,10 @@
 *.tif
 *.tiff
 
+# Publish only the reviewed, watermarked showcase set.
+!showcase/
+!showcase/*.png
+
 # Local working files.
 tmp/
 Thumbs.db
