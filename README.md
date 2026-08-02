@@ -15,7 +15,7 @@ The repository includes the bundled reference library used by the skill and a se
 
 ## Showcase
 
-The examples below demonstrate different kinds of visual evidence the skill can preserve. They are showcase outputs. During generation, the skill loads only the canonical CLEAN subset named in `references/clean-reference-index.md`; the remaining bundled images are retained as legacy history and are not loaded.
+The examples below demonstrate different kinds of visual evidence the skill can preserve. During generation, the skill selects 2–4 structurally relevant examples from all 19 bundled references using `references/structural-reference-index.md`. Their relationship logic is binding; obsolete texture, grading, text, and proportions are not.
 
 ### Form and silhouette
 
@@ -103,14 +103,14 @@ travel-photo-abstraction/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── assets/style-references/
-│   └── memory-reference-* (canonical CLEAN subset plus unloaded legacy history)
+│   └── memory-reference-* (19-image structural library)
 ├── scripts/
 │   ├── check_installation.py
 │   ├── compose_artwork.py
 │   └── validate_output.py
 └── references/
     ├── analysis-method.md
-    ├── clean-reference-index.md
+    ├── structural-reference-index.md
     ├── run-log-template.md
     └── style-guide.md
 

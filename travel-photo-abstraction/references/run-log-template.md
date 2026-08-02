@@ -15,7 +15,7 @@ EXECUTION ENVIRONMENT
 INPUTS
 - original source filename:
 - source dimensions:
-- selected canonical CLEAN references:
+- selected structural references (2–4 of 19):
 
 GENERATION
 - surface mode: CLEAN

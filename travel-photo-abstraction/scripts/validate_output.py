@@ -22,7 +22,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--original", type=Path)
-    parser.add_argument("--photo-fraction", type=float, default=0.40)
+    parser.add_argument("--layout", choices=("auto", "horizontal", "vertical"), default="auto")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -31,54 +31,73 @@ def main() -> int:
     width, height = image.size
     ratio = width / height
 
-    # The photo/lower-panel boundary must fall between 30% and 50% of the canvas.
-    probe = image.resize((64, min(320, height)))
-    row_means = []
-    for y in range(probe.height):
-        row_image = probe.crop((0, y, probe.width, y + 1))
-        pixels = row_image.load()
-        row = [pixels[x, 0] for x in range(row_image.width)]
-        row_means.append(tuple(statistics.fmean(px[c] for px in row) for c in range(3)))
-    lo, hi = int(probe.height * 0.30), int(probe.height * 0.50)
-    split = max(
-        range(lo, hi),
-        key=lambda y: sum(abs(row_means[y][c] - row_means[y - 1][c]) for c in range(3)),
-    )
-    split_fraction = split / probe.height
+    layout = args.layout
+    source = None
+    if args.original:
+        with Image.open(args.original) as opened:
+            source = ImageOps.exif_transpose(opened).convert("RGB")
+    if layout == "auto":
+        layout = "vertical" if source and source.height / source.width >= 1.15 else "horizontal"
 
-    lower = image.crop((0, int(height * split_fraction), width, height))
+    if layout == "horizontal":
+        if source:
+            split = round(source.height * width / source.width)
+            split_fraction = split / height
+        else:
+            probe = image.resize((64, min(320, height)))
+            row_means = []
+            for y in range(probe.height):
+                row_image = probe.crop((0, y, probe.width, y + 1))
+                pixels = row_image.load()
+                row = [pixels[x, 0] for x in range(row_image.width)]
+                row_means.append(tuple(statistics.fmean(px[c] for px in row) for c in range(3)))
+            lo, hi = int(probe.height * 0.30), int(probe.height * 0.48)
+            split_probe = max(
+                range(lo, hi),
+                key=lambda y: sum(abs(row_means[y][c] - row_means[y - 1][c]) for c in range(3)),
+            )
+            split_fraction = split_probe / probe.height
+            split = round(height * split_fraction)
+        lower = image.crop((0, split, width, height))
+        panel_larger = split_fraction <= 0.48
+    else:
+        if not source:
+            raise SystemExit("--original is required to validate a vertical composition")
+        split = round(source.width * height / source.height)
+        split_fraction = split / width
+        lower = image.crop((split, 0, width, height))
+        panel_larger = split_fraction <= 0.48
     lower_mean = mean_rgb(lower)
     neutral_spread = max(lower_mean) - min(lower_mean)
     lower_brightness = statistics.fmean(lower_mean)
-    aspect_ok = abs(ratio - 0.8) <= 0.04
-    split_ok = 0.30 <= split_fraction <= 0.50
+    split_ok = panel_larger
     neutral_ok = lower_brightness >= 205 and neutral_spread <= 25
     photo_match = None
-    if args.original:
-        photo_height = round(height * args.photo_fraction)
-        with Image.open(args.original) as opened:
-            expected = ImageOps.fit(
-                ImageOps.exif_transpose(opened).convert("RGB"),
-                (width, photo_height),
-                Image.Resampling.LANCZOS,
-            )
+    if source and layout == "horizontal":
+        photo_height = round(source.height * width / source.width)
+        expected = source.resize((width, photo_height), Image.Resampling.LANCZOS)
         actual = image.crop((0, 0, width, photo_height))
+        photo_match = ImageChops.difference(actual, expected).getbbox() is None
+    elif source:
+        photo_width = round(source.width * height / source.height)
+        expected = source.resize((photo_width, height), Image.Resampling.LANCZOS)
+        actual = image.crop((0, 0, photo_width, height))
         photo_match = ImageChops.difference(actual, expected).getbbox() is None
 
     report = {
         "output": str(args.output.resolve()),
         "dimensions": [width, height],
         "aspect_ratio": round(ratio, 4),
+        "layout": layout,
         "estimated_photo_fraction": round(split_fraction, 4),
         "lower_panel_mean_rgb": [round(value, 1) for value in lower_mean],
         "checks": {
-            "portrait_4x5": aspect_ok,
-            "photo_fraction_30_to_50_percent": split_ok,
+            "lower_panel_larger_than_full_frame_photo": split_ok,
             "lower_panel_bright_and_neutral": neutral_ok,
         },
         "manual_checks_required": [
-            "original photograph remains faithful",
-            "motif maps to named source facts and uses 70-85% negative space",
+            "original photograph remains full-frame and faithful",
+            "motif maps to named source facts and uses 65-85% negative space",
             "compose_artwork.py added exact NO. 00X at upper-right",
             "compose_artwork.py added only the exact date and phrase elsewhere",
             "no new grain, haze, tonal drift, or invented content",

@@ -89,8 +89,8 @@ COLOR EMPHASIS
 
 LAYOUT BUDGET
 - Photo/lower-panel split chosen for this source:
-- Motif width as a percentage of lower-panel width (25–40%):
-- Estimated empty space (70–85%):
+- Motif width as a percentage of lower-panel width (25–50%, up to 60% for structurally wide sources):
+- Estimated empty space (65–85%):
 - Motif position and slight asymmetric offset, if any:
 - Sequential archive number:
 - Date source and formatted date:
@@ -111,13 +111,13 @@ Check the result without relying on mood or polish:
 - Has the model invented symmetry, equal spacing, missing anatomy, landmarks, text, or narrative?
 - Would removing another mark improve clarity without losing recognition?
 - Does it resemble this particular photograph's structure rather than a generic subject icon?
-- Is the lower panel spacious enough, with the motif limited to 25–40% of its width and 70–85% of its area left empty?
+- Is the lower panel spacious enough, with the motif inside its planned responsive envelope and 65–85% of its area left empty?
 - Is the sequential `NO. 00X` label present in the upper-right of the lower panel, extremely small and unobtrusive?
 - Are there exactly two additional tiny archive lines in another empty corner: a factual `DD MON YYYY` date and a 1–3 word uppercase English phrase derived from the image?
 - Do different accent colors correspond to different source facts while preserving the source's saturation, luminance hierarchy, and approximate dominance?
 - Does their placement balance the motif without using text as decorative filler?
 - In CLEAN mode, does side-by-side comparison confirm unchanged exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, and noise profile?
-- Was the lower panel generated without any photograph or text, then composed with the untouched original by `compose_artwork.py`?
+- Was the lower panel generated without any photograph or text, then composed with the full-frame, uncropped original by `compose_artwork.py`?
 - Are the photograph and lower field free of newly introduced visible grain, speckles, stains, haze, yellow or gray cast, and cumulative generation artifacts?
 
 If any answer fails, revise the mapping before adjusting color, texture, or typography.

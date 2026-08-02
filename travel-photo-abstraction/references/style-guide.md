@@ -6,11 +6,12 @@ Pair an observed moment with a compressed visual model. Recognition must come fr
 
 ## Layout
 
-- Default to a portrait 4:5 horizontal diptych: photograph above, visibly larger abstract field below.
-- Use a vertical diptych only when the source composition clearly benefits.
+- Use a responsive upper/lower diptych for landscape or square sources.
+- Use a left/right diptych for portrait sources unless the user requests another layout.
+- Preserve the full photograph at its original aspect ratio and give the abstract field 1.10–1.60 times the photograph's corresponding displayed dimension.
 - Use abstract-only output only when explicitly requested.
 - Keep divisions straight and unornamented.
-- Keep the motif around center or lower-center at 25–40% of panel width and 15–30% of panel area, leaving 70–85% empty.
+- Keep the motif around center or lower-center at 25–50% of panel width; allow up to 60% for wide silhouettes, repeated populations, or framing systems. Leave 65–85% empty.
 - Avoid borders, shadows, cards, frames, collage effects, oversized motifs, and decorative corner filling.
 
 ## Source-to-mark mapping
@@ -35,7 +36,7 @@ Use **CLEAN only**.
 - Preserve the original photograph's exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, detail, and noise profile.
 - Add no film grain, paper grain, sensor noise, haze, bloom, vignette, faded blacks, color cast, softened highlights, or global grading.
 - Use a uniform light neutral-ivory lower field near `#F3F0E8`.
-- Render clean matte shapes with crisp controlled edges. Any organic variation must remain imperceptible at normal viewing size.
+- Render clean matte shapes with controlled but subtly organic contours when structurally appropriate. Keep the field perfectly clean and any variation inside marks imperceptible at normal viewing size.
 - Generate the lower panel separately, then compose it with the original photograph using `scripts/compose_artwork.py`.
 
 ## Color
@@ -57,7 +58,7 @@ Use **CLEAN only**.
 
 ## Photographic treatment
 
-Never send the photographic panel through generative editing. Use the original file in `compose_artwork.py`; permit only geometric crop/resize needed for the final 4:5 canvas. Do not alter exposure, white balance, saturation, contrast, sharpness, grain, content, or time of day.
+Never send the photographic panel through generative editing. Use the original file in `compose_artwork.py`; preserve its full frame and aspect ratio and permit only proportional resize. Do not crop or alter exposure, white balance, saturation, contrast, sharpness, grain, content, or time of day.
 
 ## Microtype
 
@@ -68,7 +69,7 @@ Never send the photographic panel through generative editing. Use the original f
 ## Quality checklist
 
 - Every major abstract mark maps to an observable source fact.
-- The motif occupies 25–40% of panel width and empty space occupies 70–85%.
+- The motif occupies its planned 25–50% envelope, up to 60% only for structurally wide sources, and empty space occupies 65–85%.
 - The palette comes from the source and retains its luminance relationships.
 - Distinct accent colors encode different source facts rather than decorating repeated versions of the same mark.
 - Required archive text is exact, tiny, and peripheral.
@@ -78,4 +79,4 @@ Never send the photographic panel through generative editing. Use the original f
 
 ## Reference selection
 
-Read `clean-reference-index.md` and inspect only its two canonical CLEAN images. Never load other bundled `memory-reference-*` files during generation; they are legacy artifacts with obsolete ARCHIVAL surfaces, text systems, duplicates, or proportions.
+Read `structural-reference-index.md` and inspect 2–4 structurally relevant images from all 19. Copy only their relationship logic. Ignore obsolete paper texture, grading, text systems, color swatches, numbering, and canvas proportions.

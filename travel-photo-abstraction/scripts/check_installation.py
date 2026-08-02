@@ -10,15 +10,14 @@ from pathlib import Path
 REQUIRED = (
     "SKILL.md",
     "references/analysis-method.md",
-    "references/clean-reference-index.md",
+    "references/structural-reference-index.md",
     "references/style-guide.md",
     "references/run-log-template.md",
     "scripts/compose_artwork.py",
 )
 
-CANONICAL_REFS = (
-    "assets/style-references/memory-reference-018.png",
-    "assets/style-references/memory-reference-019.png",
+STRUCTURAL_REFS = tuple(
+    f"assets/style-references/memory-reference-{index:03d}.png" for index in range(1, 20)
 )
 
 
@@ -29,16 +28,16 @@ def main() -> int:
     root = Path(args.skill_dir).resolve()
 
     missing = [name for name in REQUIRED if not (root / name).is_file()]
-    missing_refs = [name for name in CANONICAL_REFS if not (root / name).is_file()]
+    missing_refs = [name for name in STRUCTURAL_REFS if not (root / name).is_file()]
 
     if missing or missing_refs:
         if missing:
             print("FAIL missing required files: " + ", ".join(missing))
         if missing_refs:
-            print("FAIL missing canonical CLEAN references: " + ", ".join(missing_refs))
+            print("FAIL missing structural references: " + ", ".join(missing_refs))
         return 1
 
-    print(f"PASS complete installation with {len(CANONICAL_REFS)} canonical CLEAN references")
+    print(f"PASS complete installation with {len(STRUCTURAL_REFS)} structural references")
     return 0
 
 
