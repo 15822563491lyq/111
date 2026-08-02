@@ -1,0 +1,111 @@
+# Visual Analysis Method
+
+Use this method before every generation. It separates content reasoning from surface styling.
+
+## 1. Rank distinctive evidence
+
+List candidate elements and score each informally on four questions:
+
+- **Recognition:** Would removing it make this photograph less identifiable?
+- **Structural influence:** Does it organize the composition or other elements?
+- **Contrast:** Does it stand out by size, color, brightness, isolation, or repetition?
+- **Specificity:** Is it particular to this image rather than generic scenery?
+
+Choose one primary element. Choose zero to two secondary relationships. Background detail is not automatically evidence.
+
+## 2. Record visual variables
+
+For each selected element, record only observable facts:
+
+| Variable | Record |
+|---|---|
+| Identity | Neutral description, without invented story or place |
+| Shape | Circle, arc, block, taper, contour, silhouette, irregular mass, etc. |
+| Count | Exact small count, approximate large count, or meaningful groups |
+| Position | Normalized x/y location or clear relative placement |
+| Scale | Fraction of frame or ratio to the primary element |
+| Color | 3–5 sampled color roles and their approximate dominance |
+| Direction | Facing, tilt, flow, motion, gaze, or axis angle |
+| Depth | Near/middle/far order and corresponding scale or lightness changes |
+| Rhythm | Spacing, clusters, gaps, repetition, alternation, convergence |
+| Relation | Overlap, enclosure, support, reflection, alignment, framing, occlusion |
+
+Do not infer invisible information. Record uncertainty when an edge or count is ambiguous.
+
+## 3. Find the recognition threshold
+
+Ask: what is the smallest set of marks that still preserves this image's distinctive structure?
+
+- Preserve high-information variables first: position, scale ratio, count group, dominant curve or axis, direction, and one accent color.
+- Collapse texture, ornament, background noise, and minor objects.
+- Sample dense populations rather than reproducing literal counts, but preserve density distribution and flow.
+- Keep exact counts when the count itself is distinctive and small.
+- Prefer empty space over a low-information mark.
+
+## 4. Build the mark mapping
+
+Map source evidence to marks explicitly:
+
+- mass or field -> flat irregular block or quiet color plane;
+- compact object -> dot, circle, pill, or tiny silhouette;
+- boundary or horizon -> one thin line;
+- direction or motion -> streak, taper, aligned bars, or directional sequence;
+- repeated object -> repeated module with preserved size and interval hierarchy;
+- radial structure -> arc plus selected spokes and nodes;
+- enclosure or occlusion -> nested or overlapping shapes without completing hidden content;
+- reflection or shadow -> shortened, lighter echo aligned to its source.
+
+One mark may encode several related variables. Avoid multiple marks that repeat the same fact.
+
+## 5. Write the abstraction plan
+
+Complete this worksheet before generation:
+
+```text
+PRIMARY EVIDENCE
+- Element:
+- Why distinctive:
+- Shape / count / position / scale / color / direction:
+
+STRUCTURAL EVIDENCE
+- Main axis or field:
+- Spatial rhythm, gaps, depth, overlap, or motion:
+
+MARK MAPPING
+1. Source fact -> mark + relative placement + relative size
+2. Source fact -> mark + relative placement + relative size
+3. Source fact -> mark + relative placement + relative size
+
+REMOVE
+- Details intentionally omitted:
+
+NON-NEGOTIABLE RELATIONSHIPS
+- Relationships the generated result must preserve:
+
+LAYOUT BUDGET
+- Photo/lower-panel split chosen for this source:
+- Motif width as a percentage of lower-panel width (25–50%):
+- Estimated empty space (70–85%):
+- Motif position and slight asymmetric offset, if any:
+- Sequential archive number:
+- Date source and formatted date:
+- Short English atmosphere phrase (1–4 words):
+- Empty corner selected for the two-line archive information:
+```
+
+## 6. Validate the abstraction
+
+Check the result without relying on mood or polish:
+
+- Can every major mark be pointed back to a source fact?
+- Is the primary element still primary by position, scale, contrast, or isolation?
+- Are count groups, directions, intervals, gaps, asymmetry, and depth relationships preserved?
+- Has the model invented symmetry, equal spacing, missing anatomy, landmarks, text, or narrative?
+- Would removing another mark improve clarity without losing recognition?
+- Does it resemble this particular photograph's structure rather than a generic subject icon?
+- Is the lower panel spacious enough, with the motif limited to 25–50% of its width and 70–85% of its area left empty?
+- Is the sequential `NO. 00X` label present in the upper-right of the lower panel, extremely small and unobtrusive?
+- Are there exactly two additional tiny archive lines in another empty corner: a factual `DD MON YYYY` date and a 1–4 word uppercase English phrase derived from the image?
+- Does their placement balance the motif without using text as decorative filler?
+
+If any answer fails, revise the mapping before adjusting color, texture, or typography.

@@ -1,0 +1,13 @@
+# Do not publish photographs or generated examples without redistribution rights.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.tif
+*.tiff
+
+# Local working files.
+tmp/
+Thumbs.db
+.DS_Store
