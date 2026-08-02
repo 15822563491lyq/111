@@ -98,7 +98,7 @@ LAYOUT BUDGET
 - Empty corner selected for the two-line archive information:
 - Surface mode: CLEAN only
 - Source integrity: confirm the input is the original photograph, not a generated derivative
-- Composition: confirm the photo will be added only by `compose_artwork.py`
+- Composition: confirm the photo will be added only through `finalize_artwork.py`
 ```
 
 ## 6. Validate the abstraction
@@ -117,7 +117,7 @@ Check the result without relying on mood or polish:
 - Do different accent colors correspond to different source facts while preserving the source's saturation, luminance hierarchy, and approximate dominance?
 - Does their placement balance the motif without using text as decorative filler?
 - In CLEAN mode, does side-by-side comparison confirm unchanged exposure, white balance, saturation, black level, highlight brightness, local contrast, sharpness, and noise profile?
-- Was the lower panel generated without any photograph or text, then composed with the full-frame, uncropped original by `compose_artwork.py`?
+- Was the abstract panel kept as an unreturned intermediate, then finalized with the full-frame, uncropped original and a `DELIVERY PASS` from `finalize_artwork.py`?
 - Are the photograph and lower field free of newly introduced visible grain, speckles, stains, haze, yellow or gray cast, and cumulative generation artifacts?
 
 If any answer fails, revise the mapping before adjusting color, texture, or typography.

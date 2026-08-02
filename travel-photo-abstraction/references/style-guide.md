@@ -37,7 +37,7 @@ Use **CLEAN only**.
 - Add no film grain, paper grain, sensor noise, haze, bloom, vignette, faded blacks, color cast, softened highlights, or global grading.
 - Use a uniform light neutral-ivory lower field near `#F3F0E8`.
 - Render clean matte shapes with controlled but subtly organic contours when structurally appropriate. Keep the field perfectly clean and any variation inside marks imperceptible at normal viewing size.
-- Generate the lower panel separately, then compose it with the original photograph using `scripts/compose_artwork.py`.
+- Generate the abstract panel as a temporary local asset, then run `scripts/finalize_artwork.py` to compose and verify the only deliverable file. Never return or display the temporary panel.
 
 ## Color
 
@@ -58,13 +58,13 @@ Use **CLEAN only**.
 
 ## Photographic treatment
 
-Never send the photographic panel through generative editing. Use the original file in `compose_artwork.py`; preserve its full frame and aspect ratio and permit only proportional resize. Do not crop or alter exposure, white balance, saturation, contrast, sharpness, grain, content, or time of day.
+Never send the photographic panel through generative editing. Pass the original file to `finalize_artwork.py`; preserve its full frame and aspect ratio and permit only proportional resize. Do not crop or alter exposure, white balance, saturation, contrast, sharpness, grain, content, or time of day.
 
 ## Microtype
 
 - Place exact `NO. 00X` in extremely small, widely tracked, light-gray monospaced type at the upper-right of the lower panel.
 - Add exactly two tiny lines in another empty corner: factual `DD MON YYYY`, then a 1–3 word uppercase English atmosphere phrase derived from the image.
-- Add the three text items only through `compose_artwork.py`. Add no camera data, coordinates, captions, titles, place names, signatures, color swatches, `FRAME`, `STUDY`, or extra metadata.
+- Add the three text items only through deterministic finalization. Add no camera data, coordinates, captions, titles, place names, signatures, color swatches, `FRAME`, `STUDY`, or extra metadata.
 
 ## Quality checklist
 

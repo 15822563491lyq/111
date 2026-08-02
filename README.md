@@ -10,7 +10,7 @@ The repository includes the bundled reference library used by the skill and a se
 - maps each retained source fact to a minimal abstract mark;
 - preserves spatial relationships, asymmetry, occlusion, count groups, and negative space;
 - slightly favors distinct source-sampled accent colors when they clarify different visual facts;
-- generates a CLEAN lower panel separately, then composes it with the non-generatively edited original photograph;
+- generates a CLEAN abstract panel as a temporary asset, then uses a fail-closed finalizer to compose and pixel-verify the untouched original photograph;
 - avoids generic filters, decorative filler, and invented visual content.
 
 ## Showcase
@@ -78,10 +78,10 @@ Verify that the complete reference library was installed:
 python travel-photo-abstraction/scripts/check_installation.py travel-photo-abstraction
 ```
 
-After composing an artwork, validate it against the original photograph:
+Finalize an artwork with mandatory original-photo validation:
 
 ```bash
-python travel-photo-abstraction/scripts/validate_output.py final.png --original original.jpg
+python travel-photo-abstraction/scripts/finalize_artwork.py original.jpg abstract-panel.png final.png --number "NO. 001" --date "03 AUG 2026" --phrase "QUIET STRUCTURE"
 ```
 
 ## Example prompt
@@ -107,6 +107,7 @@ travel-photo-abstraction/
 ├── scripts/
 │   ├── check_installation.py
 │   ├── compose_artwork.py
+│   ├── finalize_artwork.py
 │   └── validate_output.py
 └── references/
     ├── analysis-method.md

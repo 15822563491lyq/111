@@ -24,12 +24,13 @@ GENERATION
 - prompt saved: YES / NO
 - generation attempts:
 - generated lower-panel filename:
-- compose_artwork.py command recorded: YES / NO
+- finalize_artwork.py command recorded: YES / NO
+- `DELIVERY PASS` received: YES / NO
 - photograph avoided generative editing: YES / NO
 
 VALIDATION
 - check_installation.py: PASS / FAIL
-- validate_output.py with --original: PASS / FAIL / UNAVAILABLE
+- finalizer validation with --original: PASS / FAIL / UNAVAILABLE
 - manual side-by-side review: PASS / FAIL
 - unresolved warnings:
 ```

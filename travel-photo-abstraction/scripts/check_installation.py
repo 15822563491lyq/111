@@ -14,6 +14,8 @@ REQUIRED = (
     "references/style-guide.md",
     "references/run-log-template.md",
     "scripts/compose_artwork.py",
+    "scripts/finalize_artwork.py",
+    "scripts/validate_output.py",
 )
 
 STRUCTURAL_REFS = tuple(
