@@ -22,6 +22,10 @@ The repository intentionally contains no photographs or generated example images
 
 Download or clone this repository, then copy the `travel-photo-abstraction` folder into your Codex skills directory.
 
+```bash
+git clone https://github.com/Evianis/travel-photo-abstraction.git
+```
+
 Windows PowerShell:
 
 ```powershell
