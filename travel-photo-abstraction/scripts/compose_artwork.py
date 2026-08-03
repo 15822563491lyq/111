@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose a full-frame source photo with a generated CLEAN lower panel."""
+"""Place an untouched, 1:1 source photo above a generated CLEAN abstraction."""
 
 from __future__ import annotations
 
@@ -31,14 +31,10 @@ def load_font(size: int, explicit: Path | None) -> ImageFont.ImageFont:
     return ImageFont.load_default(size=size)
 
 
-def resize_full_frame(image: Image.Image, width: int) -> Image.Image:
+def resize_panel_full_frame(image: Image.Image, width: int) -> Image.Image:
     image = ImageOps.exif_transpose(image).convert("RGB")
     height = round(image.height * width / image.width)
     return image.resize((width, height), Image.Resampling.LANCZOS)
-
-
-def fit_lower_panel(image: Image.Image, size: tuple[int, int]) -> Image.Image:
-    return ImageOps.fit(ImageOps.exif_transpose(image).convert("RGB"), size, Image.Resampling.LANCZOS)
 
 
 def main() -> int:
@@ -49,9 +45,6 @@ def main() -> int:
     parser.add_argument("--number", required=True, help='Exact form: "NO. 001"')
     parser.add_argument("--date", required=True, help='Exact form: "02 AUG 2026"')
     parser.add_argument("--phrase", required=True, help="One to three uppercase words")
-    parser.add_argument("--lower-ratio", type=float, default=1.25, help="Abstract-panel dimension divided by corresponding photo dimension")
-    parser.add_argument("--width", type=int)
-    parser.add_argument("--layout", choices=("auto", "horizontal", "vertical"), default="auto")
     parser.add_argument("--font", type=Path)
     args = parser.parse_args()
 
@@ -61,42 +54,29 @@ def main() -> int:
         raise SystemExit('Invalid --date; expected exact form "02 AUG 2026"')
     if not PHRASE_RE.fullmatch(args.phrase):
         raise SystemExit("Invalid --phrase; expected one to three uppercase words")
-    if not 1.10 <= args.lower_ratio <= 1.60:
-        raise SystemExit("--lower-ratio must be between 1.10 and 1.60")
-
     with Image.open(args.original) as opened:
         source = ImageOps.exif_transpose(opened).convert("RGB")
     with Image.open(args.lower_panel) as opened:
         panel = ImageOps.exif_transpose(opened).convert("RGB")
 
-    layout = args.layout
-    if layout == "auto":
-        layout = "vertical" if source.height / source.width >= 1.15 else "horizontal"
-
-    if layout == "horizontal":
-        width = args.width or source.width
-        photo = resize_full_frame(source, width)
-        photo_height = photo.height
-        lower_height = round(photo_height * args.lower_ratio)
-        height = photo_height + lower_height
-        lower = fit_lower_panel(panel, (width, lower_height))
-        canvas = Image.new("RGB", (width, height), "white")
-        canvas.paste(photo, (0, 0))
-        canvas.paste(lower, (0, photo_height))
-        lower_origin = (0, photo_height)
-        lower_size = (width, lower_height)
-    else:
-        photo = resize_full_frame(source, args.width or source.width)
-        height = photo.height
-        photo_width = photo.width
-        lower_width = round(photo_width * args.lower_ratio)
-        width = photo_width + lower_width
-        lower = fit_lower_panel(panel, (lower_width, height))
-        canvas = Image.new("RGB", (width, height), "white")
-        canvas.paste(photo, (0, 0))
-        canvas.paste(lower, (photo_width, 0))
-        lower_origin = (photo_width, 0)
-        lower_size = (lower_width, height)
+    # The photograph is pasted at native pixel dimensions. Never resize or crop it.
+    photo = source
+    width = photo.width
+    photo_height = photo.height
+    lower = resize_panel_full_frame(panel, width)
+    lower_height = lower.height
+    lower_ratio = lower_height / photo_height
+    if not 1.10 <= lower_ratio <= 1.60:
+        raise SystemExit(
+            f"Abstract panel aspect ratio is incompatible: displayed height/photo height={lower_ratio:.3f}; "
+            "regenerate the complete panel at a ratio yielding 1.10-1.60 without cropping"
+        )
+    height = photo_height + lower_height
+    canvas = Image.new("RGB", (width, height), "white")
+    canvas.paste(photo, (0, 0))
+    canvas.paste(lower, (0, photo_height))
+    lower_origin = (0, photo_height)
+    lower_size = (width, lower_height)
 
     draw = ImageDraw.Draw(canvas)
     base = min(width, height)
@@ -119,7 +99,7 @@ def main() -> int:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(args.output, format="PNG", optimize=True)
-    print(f"PASS composed {args.output.resolve()} at {width}x{height} layout={layout}")
+    print(f"PASS composed {args.output.resolve()} at {width}x{height} layout=upper-lower photo=1:1 panel=full-frame")
     return 0
 
 

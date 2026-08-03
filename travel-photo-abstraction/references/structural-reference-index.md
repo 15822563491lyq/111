@@ -1,6 +1,6 @@
 # Structural Reference Index
 
-The 19 bundled images form one structural reference library. Select 2–4 by source relationship, not by surface treatment.
+The 19 bundled images form the required lower-panel style and abstraction library. Select 3–4 by source relationship and by the lower-panel visual language needed for `USER_PHOTO`.
 
 | File | Structural lesson to retain |
 |---|---|
@@ -24,4 +24,4 @@ The 19 bundled images form one structural reference library. Select 2–4 by sou
 | `memory-reference-018.png` | large flat architectural planes, strong diagonal, nested outline and shadow |
 | `memory-reference-019.png` | converging road lines, bilateral repeated masses, restrained facade accents |
 
-Ignore obsolete traits visible in some references: paper texture, photographic grading, `FRAME`, `STUDY`, camera data, GPS, color swatches, duplicate numbering, and nonresponsive canvas proportions. Translate every selected lesson into CLEAN surface treatment and the current three-item text system.
+Use the selected lower panels to guide abstraction vocabulary, mark-making, scale contrast, restrained color, editorial quietness, and poetic negative space. The current `USER_PHOTO`, not the references, supplies the miniature's complete composition, aspect ratio, topology, and element coordinates. Do not copy reference subjects or exact compositions. Ignore obsolete paper texture, photographic grading, `FRAME`, `STUDY`, camera data, GPS, color swatches, duplicate numbering, and old text placement; translate these surfaces into CLEAN treatment and use the current three-item text system.

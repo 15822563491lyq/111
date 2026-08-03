@@ -17,9 +17,6 @@ def main() -> int:
     parser.add_argument("--number", required=True)
     parser.add_argument("--date", required=True)
     parser.add_argument("--phrase", required=True)
-    parser.add_argument("--lower-ratio", type=float, default=1.25)
-    parser.add_argument("--width", type=int)
-    parser.add_argument("--layout", choices=("auto", "horizontal", "vertical"), default="auto")
     parser.add_argument("--font", type=Path)
     args = parser.parse_args()
 
@@ -38,10 +35,7 @@ def main() -> int:
         sys.executable, str(scripts / "compose_artwork.py"),
         str(original), str(panel), str(output),
         "--number", args.number, "--date", args.date, "--phrase", args.phrase,
-        "--lower-ratio", str(args.lower_ratio), "--layout", args.layout,
     ]
-    if args.width:
-        compose.extend(("--width", str(args.width)))
     if args.font:
         compose.extend(("--font", str(args.font.resolve())))
 
@@ -49,7 +43,7 @@ def main() -> int:
         subprocess.run(compose, check=True)
         subprocess.run(
             [sys.executable, str(scripts / "validate_output.py"), str(output),
-             "--original", str(original), "--layout", args.layout],
+             "--original", str(original)],
             check=True,
         )
     except (subprocess.CalledProcessError, OSError):
@@ -58,7 +52,7 @@ def main() -> int:
         raise SystemExit("FINALIZATION FAILED: invalid output removed; deliver no artwork")
 
     print(f"DELIVERY PASS: {output}")
-    print("The original photograph is present and pixel-verified. Return this file only.")
+    print("The locked user-uploaded photograph is present and pixel-verified. Return this file only.")
     return 0
 
 

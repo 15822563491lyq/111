@@ -13,9 +13,11 @@ EXECUTION ENVIRONMENT
 - tool availability confirmed before generation: YES / NO
 
 INPUTS
-- original source filename:
+- locked current user-upload path (`USER_PHOTO`):
+- confirm it came from the current request: YES / NO
 - source dimensions:
-- selected structural references (2–4 of 19):
+- selected lower-panel style references (3–4 of 19):
+- image roles explicitly labeled (`USER_PHOTO`=content; bundled references=style): YES / NO
 
 GENERATION
 - surface mode: CLEAN
@@ -27,6 +29,7 @@ GENERATION
 - finalize_artwork.py command recorded: YES / NO
 - `DELIVERY PASS` received: YES / NO
 - photograph avoided generative editing: YES / NO
+- first finalizer argument exactly matched locked `USER_PHOTO`: YES / NO
 
 VALIDATION
 - check_installation.py: PASS / FAIL
